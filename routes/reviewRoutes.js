@@ -13,7 +13,7 @@ const {
 const adminAuth = require("../middlewares/adminAuth");
 
 // Public
-router.post("/reviews", upload.single("image"), createReview);
+router.post("/reviews", upload.array("image", 4), createReview);
 router.get("/product/:handle", getApprovedReviewsByProduct);
 
 // Admin

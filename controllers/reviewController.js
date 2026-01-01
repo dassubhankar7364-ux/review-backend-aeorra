@@ -3,19 +3,22 @@ const cloudinary = require("../config/cloudinary");
 
 // Submit review
 exports.createReview = async (req, res) => {
-  let imageUrl = "";
+  let imageUrls = [];
 
-  if (req.file) {
-    const upload = await cloudinary.uploader.upload(req.file.path);
-    imageUrl = upload.secure_url;
+if (req.files && req.files.length > 0) {
+  for (let file of req.files) {
+    const upload = await cloudinary.uploader.upload(file.path);
+    imageUrls.push(upload.secure_url);
   }
+}
+
 
   const review = await Review.create({
     productHandle: req.body.productHandle,
     name: req.body.name,
     rating: req.body.rating,
     comment: req.body.comment,
-    image: imageUrl
+    image: imageUrls
   });
 
   res.json({ message: "Review submitted for approval" });

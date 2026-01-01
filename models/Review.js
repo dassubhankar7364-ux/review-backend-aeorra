@@ -5,7 +5,7 @@ const reviewSchema = new mongoose.Schema({
   name: String,
   rating: Number,
   comment: String,
-  image: String,
+  image: [String],
   status: {
     type: String,
     enum: ["pending", "approved"],
