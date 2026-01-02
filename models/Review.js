@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 
 const reviewSchema = new mongoose.Schema({
   productHandle: { type: String, required: true }, // Shopify product handle
+  productTitle: String,
   name: String,
   rating: Number,
   comment: String,

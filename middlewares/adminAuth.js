@@ -1,7 +1,7 @@
 module.exports = (req, res, next) => {
-  const token = req.headers.authorization;
+  const key = req.headers["x-admin-key"];
 
-  if (token !== `Bearer ${process.env.ADMIN_TOKEN}`) {
+  if (key !== process.env.ADMIN_TOKEN) {
     return res.status(401).json({ message: "Unauthorized" });
   }
   next();

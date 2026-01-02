@@ -24,24 +24,44 @@ if (req.files && req.files.length > 0) {
   res.json({ message: "Review submitted for approval" });
 };
 
-// Get approved reviews by product
+const Review = require("../models/Review");
+
+// ✅ Approved reviews (product page)
 exports.getApprovedReviewsByProduct = async (req, res) => {
-  const reviews = await Review.find({
-    productHandle: req.params.handle,
-    status: "approved"
-  }).sort({ createAt: -1});
+  try {
+    const reviews = await Review.find({
+      productHandle: req.params.handle,
+      status: "approved"
+    }).sort({ createdAt: -1 });
 
-  res.json(reviews);
+    res.json(reviews);
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch reviews" });
+  }
 };
 
-// Admin: pending reviews
+// ✅ ADMIN: Pending reviews
 exports.getPendingReviews = async (req, res) => {
-  const reviews = await Review.find({ status: "pending" });
-  res.json(reviews);
+  try {
+    const reviews = await Review.find({
+      status: "pending"
+    }).sort({ createdAt: -1 });
+
+    res.json(reviews);
+  } catch (err) {
+    res.status(500).json({ message: "Failed to load pending reviews" });
+  }
 };
 
-// Approve
+// ✅ Approve review
 exports.approveReview = async (req, res) => {
-  await Review.findByIdAndUpdate(req.params.id, { status: "approved" });
-  res.json({ message: "Approved" });
+  try {
+    await Review.findByIdAndUpdate(req.params.id, {
+      status: "approved"
+    });
+
+    res.json({ message: "Approved" });
+  } catch (err) {
+    res.status(500).json({ message: "Approve failed" });
+  }
 };
