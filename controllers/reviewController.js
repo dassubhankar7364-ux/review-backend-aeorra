@@ -29,7 +29,7 @@ exports.getApprovedReviewsByProduct = async (req, res) => {
   const reviews = await Review.find({
     productHandle: req.params.handle,
     status: "approved"
-  });
+  }).sort({ createAt: -1});
 
   res.json(reviews);
 };

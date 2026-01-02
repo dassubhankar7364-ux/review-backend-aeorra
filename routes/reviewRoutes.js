@@ -14,7 +14,7 @@ const adminAuth = require("../middlewares/adminAuth");
 
 // Public
 router.post("/reviews", upload.array("image", 4), createReview);
-router.get("/product/:handle", getApprovedReviewsByProduct);
+router.get("/reviews/product/:handle", getApprovedReviewsByProduct);
 
 // Admin
 router.get("/admin/pending", adminAuth, getPendingReviews);
